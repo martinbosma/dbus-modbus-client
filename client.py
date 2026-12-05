@@ -40,6 +40,15 @@ class ModbusExtras:
         if access == 'input':
             return self.read_input_registers(address, count, **kwargs)
 
+        if access in ('coil', 'discrete'):
+            if access == 'coil':
+                rr = self.read_coils(address, count, **kwargs)
+            else:
+                rr = self.read_discrete_inputs(address, count, **kwargs)
+            if not rr.isError():
+                rr.registers = rr.bits
+            return rr
+
         raise Exception('Invalid register access type: %s' % access)
 
 class TcpClient(ModbusExtras, ModbusTcpClient):
