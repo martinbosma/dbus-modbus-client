@@ -21,6 +21,7 @@ FILES +=								\
 	deif.py								\
 	dse.py								\
 	ev_charger.py							\
+	hr_energy.py							\
 	smappee.py							\
 	victron_em.py							\
 	victron_p1link.py						\
