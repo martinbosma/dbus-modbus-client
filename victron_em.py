@@ -58,6 +58,11 @@ class VE_Meter(vreglink.VregLink, device.EnergyMeter):
             Reg_s16(base + 7, '/Ac/L%d/PowerFactor' % n, 1000, '%.3f'),
         ]
 
+    def add_neutral_reg(self):
+        self.data_regs += [
+            Reg_s16(0x3039, '/Ac/N/Current', 10, '%.1f A'),
+        ]
+
     def device_init(self):
         self.capabilities1 = 0
 
@@ -136,9 +141,7 @@ class VE_Meter(vreglink.VregLink, device.EnergyMeter):
         if self.fwver < (0, 1, 7, 0):
             return
 
-        self.data_regs += [
-            Reg_s16(0x3039, '/Ac/N/Current', 10, '%.1f A'),
-        ]
+        self.add_neutral_reg()
 
         if self.fwver < (0, 1, 9, 0):
             return
@@ -205,6 +208,14 @@ class VE_Meter_A1B2(VE_Meter):
 
         self.data_regs += [
             Reg_s32b(0x3058 + 2 * (n - 1), '/Ac/L%d/Current' % n, 100, '%.1f A'),
+        ]
+
+    def add_neutral_reg(self):
+        if self.fwver < (0, 1, 0x14, 0):
+            return super().add_neutral_reg()
+
+        self.data_regs += [
+            Reg_s32b(0x305e, '/Ac/N/Current', 100, '%.1f A'),
         ]
 
 models = {
