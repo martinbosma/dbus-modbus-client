@@ -193,6 +193,9 @@ class VE_Meter_A1B1(VE_Meter):
             Reg_s16(0x3041 + 8 * (n - 1), '/Ac/L%d/Current' % n, 100, '%.1f A'),
         ]
 
+class VE_Meter_A1B4(VE_Meter_A1B1):
+    productid = 0xa1b4
+
 class VE_Meter_A1B2(VE_Meter):
     productid = 0xa1b2
     productname = 'Energy Meter VM-3P5A'
@@ -212,6 +215,10 @@ models = {
     VE_Meter_A1B2.productid: {
         'model':    'VM-3P5A',
         'handler':  VE_Meter_A1B2,
+    },
+    VE_Meter_A1B4.productid: {
+        'model':    'VM-3P75CT',
+        'handler':  VE_Meter_A1B4,
     },
 }
 
